@@ -233,55 +233,10 @@ cat << 'EOF' | envsubst > "$SCRIPT_DIR/config.json"
         ]
       }
     },
-    {
-      "tag": "xhttp8443self",
+	{
+      "tag": "Vless8443self",
       "listen": "0.0.0.0",
       "port": 8443,
-      "protocol": "vless",
-      "settings": {
-        "clients": [
-          {
-            "id": "${xray_uuid_vrv}"
-          }
-        ],
-        "decryption": "none"
-      },
-      "streamSettings": {
-        "network": "xhttp",
-        "xhttpSettings": {
-          "mode": "auto"
-        },
-        "sockopt": {
-          "acceptProxyProtocol": false
-        },
-        "security": "reality",
-        "realitySettings": {
-          "show": false,
-          "dest": "3333",
-          "xver": 0,
-          "serverNames": [
-            "$DOMAIN"
-          ],
-          "privateKey": "${xray_privateKey_vrv}",
-          "publicKey": "${xray_publicKey_vrv}",
-          "shortIds": [
-            "${xray_shortIds_vrv}"
-          ]
-        }
-      },
-      "sniffing": {
-        "enabled": true,
-        "destOverride": [
-          "http",
-          "tls",
-          "quic"
-        ]
-      }
-    },
-	{
-      "tag": "Vless4443self",
-      "listen": "0.0.0.0",
-      "port": 4443,
       "protocol": "vless",
       "settings": {
         "clients": [
@@ -321,7 +276,7 @@ cat << 'EOF' | envsubst > "$SCRIPT_DIR/config.json"
     {
       "tag": "ShadowsocksTCP",
       "listen": "0.0.0.0",
-      "port": 8888,
+      "port": 2040,
       "protocol": "shadowsocks",
       "settings": {
         "clients": [
@@ -355,14 +310,12 @@ sudo systemctl restart xray
 echo "Готово!
 "
 # Формирование ссылок
-link1="vless://${xray_uuid_vrv}@$DOMAIN:443?security=reality&sni=$DOMAIN&fp=chrome&pbk=${xray_publicKey_vrv}&sid=${xray_shortIds_vrv}&type=tcp&flow=xtls-rprx-vision&encryption=none#VPN-tcp-443-self"
+link1="vless://${xray_uuid_vrv}@$DOMAIN:443?security=reality&sni=$DOMAIN&fp=chrome&pbk=${xray_publicKey_vrv}&sid=${xray_shortIds_vrv}&type=tcp&flow=xtls-rprx-vision&encryption=none#VPN-vless-443-self"
 
-link2="vless://${xray_uuid_vrv}@$DOMAIN:8443?security=reality&sni=$DOMAIN&fp=chrome&pbk=${xray_publicKey_vrv}&sid=${xray_shortIds_vrv}&type=xhttp&encryption=none#VPN-xhttp-8443-self"
-
-link3="vless://${xray_uuid_vrv}@$DOMAIN:4443?security=reality&sni=$DOMAIN&fp=chrome&pbk=${xray_publicKey_vrv}&sid=${xray_shortIds_vrv}&type=tcp&flow=xtls-rprx-vision&encryption=none#VPN-tcp-4443-self"
+link3="vless://${xray_uuid_vrv}@$DOMAIN:8443?security=reality&sni=$DOMAIN&fp=chrome&pbk=${xray_publicKey_vrv}&sid=${xray_shortIds_vrv}&type=tcp&flow=xtls-rprx-vision&encryption=none#VPN-vless-8443-self"
 
 ENCODED_STRING=$(echo -n "chacha20-ietf-poly1305:${xray_sspasw_vrv}" | base64)
-link4="ss://$ENCODED_STRING@${ipserv}:8888#VPN-ShadowS-8888"
+link4="ss://$ENCODED_STRING@${ipserv}:2040#VPN-ShadowS-2040"
 
 
 	
@@ -372,9 +325,6 @@ echo -e "
 
 \033[32m$link1\033[0m
 "
-echo -e "\033[32m$link2\033[0m
-"
-
 echo -e "\033[32m$link3\033[0m
 "
 echo -e "\033[32m$link4\033[0m
@@ -386,6 +336,6 @@ echo -e "\033[32m$link4\033[0m
 
 Сайт с инструкциями: blog.skybridge.run
 
-Поддержать автора: https://pay.cryptocloud.plus/pos/Weu1Y0fOhLho0nte
+Поддержать автора: https://github.com/xVRVx/autoXRAY
 
 "
