@@ -226,3 +226,12 @@ bash -c "$(curl -L https://raw.githubusercontent.com/xVRVx/autoXRAY/main/caddyBr
 ---
 
 Скрипты будут дорабатываться до актуального состояния.
+
+
+## 💡 Notes
+For research & learning only. Model outputs are not guaranteed correct.
+## 🤝 Contributing
+PRs for prompt optimization and bug fixes are welcome.
+## 📄 License
+![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+[MIT](https://opensource.org/licenses/MIT)
