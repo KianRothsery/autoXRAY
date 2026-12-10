@@ -255,3 +255,13 @@ Content is for learning reference only.
 Information may become outdated.
 ## 💬 Correction
 If you find mistakes, submit PR to fix.
+
+
+## ⚙️ Stability
+- `main`: development branch, unstable
+- Tagged release: production-ready
+## 🤝 Contributing
+Please follow code style. Add unit tests for new features.
+## 📄 License
+![License-Apache2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
+[Apache-2.0](https://apache.org/licenses/LICENSE-2.0)
